@@ -16,6 +16,7 @@ on:
 
 permissions:
   contents: read
+  id-token: write   # OIDC token request (preparatory; service-role secret retained until exchange is verified)
 
 concurrency:
   group: issue17-evidence-purge-staging
@@ -31,6 +32,11 @@ jobs:
       ISSUE17_HOSTED_APPROVED: 'true'
     steps:
       - uses: actions/checkout@v4
+
+      - name: Request OIDC token (placeholder)
+        run: |
+          echo "OIDC token request enabled via permissions:id-token:write."
+          echo "Full Supabase token exchange is not yet implemented; long-lived service-role secret remains in use until verified."
 
       - name: Staging-only guard
         id: guard
@@ -94,3 +100,5 @@ jobs:
           path: /tmp/issue17-purge/
           if-no-files-found: warn
           retention-days: 30
+
+# OIDC preparatory change only — does not remove secrets or change the frozen certification SHA.
