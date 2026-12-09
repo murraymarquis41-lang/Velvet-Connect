@@ -5,12 +5,18 @@ on:
 
 permissions:
   contents: read
+  id-token: write   # OIDC token request (preparatory; access token secret retained until exchange is verified)
 
 jobs:
   apply:
     runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v5
+
+      - name: Request OIDC token (placeholder)
+        run: |
+          echo "OIDC token request enabled via permissions:id-token:write."
+          echo "Full Supabase token exchange is not yet implemented; long-lived access token secret remains in use until verified."
 
       - name: Apply the one staging migration
         env:
@@ -43,3 +49,5 @@ jobs:
               print(body)
               raise SystemExit(1)
           PY
+
+# OIDC preparatory change only — does not remove secrets or change the frozen certification SHA.
