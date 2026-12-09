@@ -9,6 +9,7 @@ on:
 
 permissions:
   contents: read
+  id-token: write   # OIDC token request (preparatory; service-role secret retained until exchange is verified)
 
 jobs:
   synthetic-e2e:
@@ -20,6 +21,12 @@ jobs:
     steps:
       - name: Check out exact source
         uses: actions/checkout@v5
+
+      - name: Request OIDC token (placeholder)
+        id: oidc
+        run: |
+          echo "OIDC token request enabled via permissions:id-token:write."
+          echo "Full Supabase token exchange is not yet implemented; long-lived service-role secret remains in use until verified."
 
       - name: Set up Node.js
         uses: actions/setup-node@v5
@@ -65,3 +72,4 @@ jobs:
 # remain unavailable to forks. Disposable staging users are service-role seeded,
 # confirmed, exercised through authenticated public clients under RLS, and then
 # removed. Public enrollment remains paused.
+# OIDC preparatory change only — does not remove secrets or change the frozen certification SHA.
